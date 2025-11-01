@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Event Details — EduAIthon 2026</title>
+
+  <!-- Tailwind (for utility, optional) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+        --primary-color: #0077b6;
+        --secondary-color: #00b4d8;
+        --accent-color: #ff007c;
+        --green-accent: #22c55e;
+        --text-color: #333;
+        --bg-light: #f0f2f5;
+        --bg-white: #ffffff;
+        --header-bg: #002244;
+    }
+
+    /* Base */
+    *{box-sizing:border-box}
+    body{
+      font-family:'Poppins',sans-serif;
+      margin:0;
+      background:var(--bg-light);
+      color:var(--text-color);
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .container{width:85%;margin:0 auto;max-width:1200px}
+
+    /* Header */
+    header{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.1);position:sticky;top:0;z-index:999}
+    nav.container{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+    .logo {height:40px}
+    .brand a{font-size:1.8rem;font-weight:700;text-decoration:none}
+    .gradient-text{
+      background: linear-gradient(90deg, #ffcc00, #00e0ff, #ff007c);
+      background-size: 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientMove 6s infinite alternate ease-in-out;
+    }
+    @keyframes gradientMove{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+
+    /* Nav links (desktop) */
+    .nav-links { display:flex; gap:1.25rem; list-style:none; margin:0; padding:0; align-items:center }
+    .nav-links a { text-decoration:none; color:var(--text-color); font-weight:700; padding:8px 10px; border-radius:6px; transition:all .18s ease }
+    .nav-links a:hover { color:#38A169; transform:translateY(-2px) }
+    .nav-links .active { color:#ffd60a; border-bottom:2px solid #ffd60a; padding-bottom:6px }
+
+    /* Hamburger */
+    .menu-toggle { display:none; width:36px; height:26px; flex-direction:column; justify-content:space-between; cursor:pointer }
+    .menu-toggle span { display:block; height:3px; background:#333; border-radius:3px; transition:all .25s ease }
+
+    /* Mobile dropdown container */
+    .mobile-menu { display:none; position:absolute; top:100%; left:0; right:0; background:#fff; box-shadow:0 8px 30px rgba(0,0,0,0.12); z-index:998 }
+    .mobile-menu ul { display:flex; flex-direction:column; gap:8px; padding:12px 20px; margin:0; list-style:none }
+
+    /* Page sections */
+    .section-wrapper { padding:60px 0 }
+    .section-header { text-align:center; margin-bottom:40px }
+    .section-header h1 { font-size:2.4rem; margin-bottom:6px }
+    .section-header p { color:#555; margin:0 }
+
+    /* Cards/grid */
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px }
+    .card { background:var(--bg-white); padding:22px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.05); border-top:4px solid var(--secondary-color); transition:all .25s ease }
+    .card:hover { transform:translateY(-6px); box-shadow:0 10px 30px rgba(0,0,0,0.08) }
+    .card h3 { margin:0 0 12px 0; padding-bottom:8px; border-bottom:2px solid #eee; background:linear-gradient(90deg,var(--secondary-color),var(--accent-color),#ffd60a); background-size:300%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:gradientMove 4s infinite alternate ease-in-out }
+
+    /* Prize list, accordion, etc. */
+    .prize-details-list{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:10px 0 0 0;list-style:none}
+    .prize-details-list li{background:#e6f9ed;padding:8px 12px;border-radius:6px;border:1px solid var(--green-accent);white-space:nowrap;font-weight:500}
+
+    .accordion-header{cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:1.05rem;color:var(--primary-color);border-bottom:2px solid var(--secondary-color)}
+    .accordion-icon{font-size:1.25rem;color:var(--accent-color);font-weight:700}
+
+    /* Footer */
+    .site-footer{background:linear-gradient(90deg,#001b44,#002e66,#001b44);color:#fff;text-align:center;padding:24px 0;margin-top:40px;box-shadow:0 -4px 12px rgba(0,0,0,0.2);border-top:3px solid transparent;border-image:linear-gradient(90deg,var(--secondary-color),var(--accent-color),#ffd60a) 1}
+    .site-footer a{color:var(--secondary-color);text-decoration:none;font-weight:500}
+
+    /* ---- TIMELINE (desktop) ---- */
+    .timeline { position:relative; margin:50px auto; width:100%; max-width:900px; height:700px; display:block; }
+    .timeline-svg, .timeline-svg-line { position:absolute; top:0; left:50%; transform:translateX(-50%); width:800px; height:700px; pointer-events:none }
+    /* Desktop path (centered) uses coordinates matching viewBox */
+    /* Moving dots (desktop) default path - will be set dynamically via JS to match the shown path */
+    .moving-dot { position:absolute; width:18px; height:18px; background:#ffb703; border-radius:50%; border:3px solid #fff; offset-rotate:auto }
+    .dot1 { animation:moveDot 8s linear infinite }
+    .dot2 { animation:moveDot 12s linear infinite; animation-delay:2s }
+    .dot3 { animation:moveDot 10s linear infinite; animation-delay:4s }
+    @keyframes moveDot { 0%{ offset-distance:0% } 100%{ offset-distance:100% } }
+
+    .timeline-svg-line path{ stroke-dasharray:10 20; animation:dashMove 3s linear infinite; stroke-linecap:round; }
+    @keyframes dashMove {0%{stroke-dashoffset:0}100%{stroke-dashoffset:30}}
+
+    /* Timeline cards (desktop absolute positions relative to centered 800px SVG) */
+    .timeline-item { position:absolute; width:250px; background:#fff; padding:14px 16px; border-radius:10px; box-shadow:0 6px 24px rgba(0,0,0,0.08); opacity:0; transform:translateY(30px); transition:all .6s ease-out }
+    .timeline-item.visible { opacity:1; transform:translateY(0) }
+    .timeline-item .date { display:block; font-weight:600; color:var(--primary-color); margin-bottom:6px }
+
+    /* positions tuned for centered 800px-wide SVG */
+    .item1 { top:50px; left:calc(50% - 370px) } /* left */
+    .item2 { top:230px; left:calc(50% + 120px) } /* right */
+    .item3 { top:380px; left:calc(50% - 370px) } /* left */
+    .item4 { top:550px; left:calc(50% + 120px) } /* right */
+    .timeline-item::before{ content:''; position:absolute; width:16px; height:16px; border-radius:50%; background:#ffb703; border:4px solid #fff; top:20px; right:-32px }
+    .item1::before, .item3::before { left:-32px; right:auto }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 900px) {
+      .container{ width:92% }
+      .timeline { max-width:820px; height:650px }
+      .timeline-svg, .timeline-svg-line { width:720px; height:650px }
+      .item1 { left:calc(50% - 320px) }
+      .item2 { left:calc(50% + 80px) }
+      .item3 { left:calc(50% - 320px) }
+      .item4 { left:calc(50% + 80px) }
+      .timeline-item { width:230px }
+    }
+
+    /* On narrower screens we want the timeline to be responsive width:100% with slight flattening */
+    @media (max-width: 480px) {
+      /* keep full width, show mobile-curved SVG (flattened) */
+      .timeline { height:520px; max-width:100%; padding:0 8px; box-sizing:border-box }
+      /* show mobile svg, hide desktop */
+      .timeline-svg.desktop { display:none }
+      .timeline-svg-line.desktop { display:none }
+
+      .timeline-svg.mobile, .timeline-svg-line.mobile { display:block; position:absolute; top:0; left:50%; transform:translateX(-50%); width:100%; height:520px; max-width:720px; pointer-events:none }
+      /* ensure dots use mobile path; JS will set offset-path accordingly */
+
+      /* adjust item positions to align to mobile curve */
+      .item1 { top:34px; left:calc(50% - 160px) }
+      .item2 { top:160px; left:calc(50% - 10px) }
+      .item3 { top:300px; left:calc(50% - 160px) }
+      .item4 { top:430px; left:calc(50% - 10px) }
+
+      .timeline-item { position:absolute; width:210px; padding:12px }
+      .timeline-item::before { left:-28px; right:auto; top:16px; border-color:#fff; background:var(--accent-color) }
+
+      /* fine tune dots scale */
+      .moving-dot { transform:scale(0.85) }
+    }
+
+    /* Very small phones: flatten curve further & keep everything fitting */
+    @media (max-width: 360px) {
+      .timeline { height:480px }
+      .timeline-svg.mobile, .timeline-svg-line.mobile { height:480px }
+      .item1 { top:28px; left:calc(50% - 140px) }
+      .item2 { top:140px; left:calc(50% - 6px) }
+      .item3 { top:260px; left:calc(50% - 140px) }
+      .item4 { top:380px; left:calc(50% - 6px) }
+      .timeline-item { width:200px }
+    }
+
+    /* reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      .moving-dot, .timeline-svg-line path { animation:none !important }
+    }
+
+    /* utility tweaks to avoid overlap */
+    main { padding-bottom:40px }
+  </style>
+</head>
+
+<body>
+ <!-- HEADER -->
+<header class="header">
+  <nav class="container" role="navigation" aria-label="Main navigation">
+    <!-- Left: Logos + Brand -->
+    <div class="nav-left">
+      <div class="logo-group">
+        <img src="https://ictiee.org/ictiee2026/wp-content/uploads/2025/04/ICTIEE-2026.png" 
+             alt="ICTIEE 2026" class="logo"
+             onerror="this.onerror=null;this.src='https://placehold.co/120x40/002244/fff?text=ICTIEE'">
+        <img src="https://ictiee.org/ictiee2026/wp-content/uploads/2023/02/IUCEE-Foundation.jpg"
+             alt="IUCEE" class="logo"
+             onerror="this.onerror=null;this.src='https://placehold.co/120x40/002244/fff?text=IUCEE'">
+      </div>
+      <div class="brand">
+        <a class="gradient-text" href="index.html">EduAIthon</a>
+      </div>
+    </div>
+
+    <!-- Right: Navigation Links + Toggle -->
+    <div class="nav-right">
+      <!-- Desktop Menu -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="event.html" class="active">Event</a></li>
+        <li><a href="register.html">Registration</a></li>
+        <li><a href="help.html">Help Desk</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+
+      <!-- Hamburger Button -->
+      <div class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="event.html">Event</a></li>
+      <li><a href="register.html">Registration</a></li>
+      <li><a href="help.html">Help Desk</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- === STYLES === -->
+<style>
+  /* Basic Layout */
+  .header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+  }
+  .nav-left { display: flex; align-items: center; gap: 12px; }
+  .logo-group { display: flex; align-items: center; gap: 10px; }
+  .logo { height: 36px; width: auto; }
+  .brand a { font-weight: 800; font-size: 1.4rem; }
+
+  /* Gradient Text */
+  .gradient-text {
+    background: linear-gradient(90deg, #FFD700, #a37a00, #FFD700);
+    background-size: 600% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: goldMove 8s linear infinite;
+  }
+  @keyframes goldMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Desktop Nav */
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: #38A169; }
+  .nav-links .active {
+    border-bottom: 2px solid #FFD700;
+    color: #000;
+  }
+
+  /* Hamburger Menu */
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 18px;
+    cursor: pointer;
+  }
+  .menu-toggle span {
+    height: 3px;
+    background: #333;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+  }
+
+  /* Mobile Menu Styles */
+  .mobile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border-top: 1px solid #e0e0e0;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    animation: slideDown 0.3s ease;
+    z-index: 9999;
+  }
+  .mobile-menu ul {
+    list-style: none;
+    padding: 1rem;
+  }
+  .mobile-menu li {
+    margin: 10px 0;
+  }
+  .mobile-menu a {
+    display: block;
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    padding: 0.5rem 0;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: #38A169; }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .menu-toggle { display: flex; }
+    .mobile-menu.show { display: block; }
+  }
+
+  /* Animate hamburger to X */
+  .menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translateY(7px);
+  }
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-7px);
+  }
+</style>
+
+<!-- === SCRIPT === -->
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = menuToggle.classList.toggle('active');
+    mobileMenu.classList.toggle('show');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+    mobileMenu.setAttribute('aria-hidden', !isOpen);
+  });
+
+  // Close menu on link click (mobile)
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('show');
+      menuToggle.classList.remove('active');
+      menuToggle.setAttribute('aria-expanded', false);
+    });
+  });
+</script>
+
+
+  <main>
+    <!-- TIMELINE SECTION -->
+    <div class="section-wrapper" id="timeline-section">
+      <div class="container">
+        <div class="section-header">
+          <h1 class="gradient-text">Event Details Timeline</h1>
+          <p>The journey from ideation to innovation, marked by glittering milestones.</p>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <!-- Desktop curved SVG (visible on wider screens) -->
+          <svg class="timeline-svg desktop" viewBox="0 0 800 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <path id="pathDesktop" d="M400,50 C700,150 700,250 400,350 C700,450 700,550 400,650" fill="transparent"></path>
+          </svg>
+
+          <!-- Mobile (flattened) curved SVG - shown only on small screens via CSS -->
+          <svg class="timeline-svg mobile" viewBox="0 0 800 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="display:none">
+            <!-- slightly flatter curve: control points closer to center -->
+            <path id="pathMobile" d="M400,60 C620,140 620,260 400,340 C620,420 620,540 400,620" fill="transparent"></path>
+          </svg>
+
+          <!-- glowing animated line (desktop) -->
+          <svg class="timeline-svg-line desktop" viewBox="0 0 800 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="gLineDesktop" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00b4d8" />
+                <stop offset="50%" stop-color="#ff007c" />
+                <stop offset="100%" stop-color="#ffd60a" />
+              </linearGradient>
+            </defs>
+            <path d="M400,50 C700,150 700,250 400,350 C700,450 700,550 400,650" stroke="url(#gLineDesktop)" stroke-width="6" fill="transparent" stroke-linecap="round" stroke-dasharray="10 20"></path>
+          </svg>
+
+          <!-- glowing animated line (mobile) -->
+          <svg class="timeline-svg-line mobile" viewBox="0 0 800 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="display:none">
+            <defs>
+              <linearGradient id="gLineMobile" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00b4d8" />
+                <stop offset="50%" stop-color="#ff007c" />
+                <stop offset="100%" stop-color="#ffd60a" />
+              </linearGradient>
+            </defs>
+            <path d="M400,60 C620,140 620,260 400,340 C620,420 620,540 400,620" stroke="url(#gLineMobile)" stroke-width="6" fill="transparent" stroke-linecap="round" stroke-dasharray="10 20"></path>
+          </svg>
+
+          <!-- Moving dots (offset-path will be assigned by JS based on active path) -->
+          <div class="moving-dot dot1" id="dot1" aria-hidden="true"></div>
+          <div class="moving-dot dot2" id="dot2" aria-hidden="true"></div>
+          <div class="moving-dot dot3" id="dot3" aria-hidden="true"></div>
+
+          <!-- Timeline event cards -->
+          <article class="timeline-item item1" role="article" aria-label="Pre-Event Workshops">
+            <span class="date">Dec 2–4, 2025</span>
+            <h2>Pre-Event Workshops</h2>
+            <p>Introductory sessions on AI tools, design thinking, and immersive technologies.</p>
+          </article>
+
+          <article class="timeline-item item2" role="article" aria-label="Launch & Ideation">
+            <span class="date">Jan 8, 2026</span>
+            <h2>Launch & Ideation</h2>
+            <p>Team registration, empathy mapping, and initial mentor reviews.</p>
+          </article>
+
+          <article class="timeline-item item3" role="article" aria-label="Development Sprint">
+            <span class="date">Jan 9, 2026</span>
+            <h2>Development Sprint</h2>
+            <p>Prototype development, peer evaluations, and sustainability integration.</p>
+          </article>
+
+          <article class="timeline-item item4" role="article" aria-label="Final Presentations & Awards">
+            <span class="date">Jan 10, 2026</span>
+            <h2>Final Presentations & Awards</h2>
+            <p>Final presentations, awards ceremony, and networking opportunities.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- OBJECTIVES & THEMES -->
+    <div class="section-wrapper">
+      <div class="container">
+        <div class="section-header">
+          <h1 class="gradient-text">Objectives & Themes</h1>
+          <p>Click to expand and view the detailed focus areas of the EduAIthon.</p>
+        </div>
+
+        <div class="grid" id="accordion-grid">
+          <div class="card">
+            <h3 class="accordion-header active" data-target="objectives-content">
+              Objectives for Participants
+              <span class="accordion-icon">−</span>
+            </h3>
+            <div class="accordion-content" id="objectives-content" style="max-height:200px">
+              <ul>
+                <li>Personalize learning with AI-driven tools.</li>
+                <li>Develop inclusive and adaptive educational systems.</li>
+                <li>Integrate sustainability into learning.</li>
+                <li>Redefine teaching for the AI-driven era.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="accordion-header" data-target="themes-content">
+              Core Themes
+              <span class="accordion-icon">+</span>
+            </h3>
+            <div class="accordion-content" id="themes-content">
+              <ul class="list-disc list-inside space-y-2 text-secondary">
+                <li><b>Empowering Self-Learning through AI:</b> Building Personalized Learning Tools for Higher Education — faculty–student teams design AI-enabled self-learning modules that help students learn chapters independently, leveraging freely available AI tools.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="accordion-header" data-target="judging-content">
+              Judging Criteria
+              <span class="accordion-icon">+</span>
+            </h3>
+            <div class="accordion-content" id="judging-content">
+              <ul>
+                <li><strong>Innovation & Creativity:</strong> Originality and uniqueness of the solution.</li>
+                <li><strong>Sustainability Impact:</strong> Contribution to eco-friendly, lasting solutions.</li>
+                <li><strong>AI Integration Depth:</strong> Effective use of advanced technologies.</li>
+                <li><strong>Heutagogical Relevance:</strong> Support for self-directed learning.</li>
+                <li><strong>Presentation Clarity:</strong> Quality of communication.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRIZES -->
+    <div class="section-wrapper">
+      <div class="container">
+        <div class="section-header">
+          <h1 class="gradient-text">Prizes & Recognition</h1>
+          <p>Awards from a total prize pool of ₹2,00,000.</p>
+        </div>
+
+        <div class="grid">
+          <div class="card prize-card">
+            <h3 class="prize-card-title">Total Prize Pool: ₹2,00,000</h3>
+            <div class="prize-details-container" id="prize-grand">
+              <ul class="prize-details-list">
+                <li><strong>Recognition:</strong> All participants receive certificates.</li>
+                <li><strong>Exposure:</strong> Showcase on an international platform (IASF).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card prize-card">
+            <h3 class="prize-card-title">Award Categories</h3>
+            <div class="prize-details-container" id="prize-categories">
+              <ul class="prize-details-list">
+                <li>Best use of AI/VR/AR</li>
+                <li>Best Educational Model</li>
+                <li>Best Innovative Idea</li>
+                <li>Best Impact in Education</li>
+                <li>Audience Choice Award</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HACKATHON STRUCTURE -->
+    <div class="section-wrapper">
+      <div class="container">
+        <div class="section-header">
+          <h1 class="gradient-text">Hackathon Structure & Participation</h1>
+          <p>Understand the structure, team format, and application flow for EduAIthon 2026.</p>
+        </div>
+
+        <div class="grid">
+          <div class="card" style="border-top-color:#0077b6;">
+            <h3 style="background:none; -webkit-background-clip:unset; -webkit-text-fill-color:unset; animation:none; border-bottom:2px solid #eee; padding-bottom:10px; color:var(--primary-color);">Team Composition</h3>
+            <p>Each team must include <strong>3 students + 1 faculty mentor</strong>. The mentor should teach the selected course module or chapter for the prototype.</p>
+          </div>
+
+          <div class="card" style="border-top-color:#00b4d8;">
+            <h3 style="background:none; -webkit-background-clip:unset; -webkit-text-fill-color:unset; animation:none; border-bottom:2px solid #eee; padding-bottom:10px; color:var(--primary-color);">Key Dates</h3>
+            <ul>
+              <li><strong>Call Opens:</strong> Nov 1, 2025</li>
+              <li><strong>Bootcamp:</strong> Dec 2025 (Online)</li>
+              <li><strong>Hackathon:</strong> Jan 8–10, 2026 @ GITAM University, Bangalore</li>
+              <li><strong>Final Presentations:</strong> Jan 10, 2026</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top-color:#ff007c;">
+            <h3 style="background:none; -webkit-background-clip:unset; -webkit-text-fill-color:unset; animation:none; border-bottom:2px solid #eee; padding-bottom:10px; color:var(--primary-color);">Venue & Platform</h3>
+            <p>The on-site event will be held at <strong>GITAM University, Bangalore</strong>, as part of ICTIEE 2026. Teams will leverage AI tools such as <em>Eduaide.ai</em>, <em>Glide</em>, and <em>NagiESchool.ai</em>.</p>
+          </div>
+
+          <div class="card" style="border-top-color:#ffd60a;">
+            <h3 style="background:none; -webkit-background-clip:unset; -webkit-text-fill-color:unset; animation:none; border-bottom:2px solid #eee; padding-bottom:10px; color:var(--primary-color);">Registration</h3>
+            <p>Apply via the <strong>IUCEE website</strong> at <a href="https://www.iucee.org/hackathon2026" target="_blank" rel="noopener" style="color:var(--primary-color); text-decoration:underline">iucee.org/hackathon2026</a> before <strong>November 30, 2025</strong>.</p>
+            <p>For queries: <a href="mailto:hackathon@iucee.org" style="color:var(--primary-color); text-decoration:underline">hackathon@iucee.org</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DELIVERABLES -->
+    <div class="section-wrapper" style="background:var(--bg-white)">
+      <div class="container">
+        <div class="section-header">
+          <h1 class="gradient-text">Hackathon Deliverables</h1>
+          <p>Each team will submit the following deliverables for evaluation:</p>
+        </div>
+
+        <div class="grid">
+          <div class="card"><h3 style="color:var(--primary-color)">Empathy Mapping</h3><p>Identify learner pain points and needs through detailed empathy mapping.</p></div>
+          <div class="card"><h3 style="color:var(--primary-color)">Ideation</h3><p>Conceptualize innovative learning experiences supported by AI tools.</p></div>
+          <div class="card"><h3 style="color:var(--primary-color)">Prototype</h3><p>Develop a functional prototype or digital demo demonstrating personalized learning.</p></div>
+          <div class="card"><h3 style="color:var(--primary-color)">Pitch & Presentation</h3><p>Create a <strong>5-min video pitch</strong> with a <strong>3-slide deck</strong> to showcase the solution.</p></div>
+          <div class="card"><h3 style="color:var(--primary-color)">Reflective Journal</h3><p>Submit a reflective journal detailing the design process, learning, and impact.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BENEFITS -->
+    <div class="section-wrapper">
+      <div class="container">
+        <div class="section-header">
+          <h1 class="gradient-text">Participant Benefits</h1>
+          <p>By participating in EduAIthon 2026, teams gain transformative exposure and experience.</p>
+        </div>
+
+        <div class="grid">
+          <div class="card"><h3 style="color:var(--primary-color)">Hands-on Learning</h3><p>Gain real-world experience with AI, AR/VR, and Digital Twin technologies.</p></div>
+          <div class="card"><h3 style="color:var(--primary-color)">Mentorship</h3><p>Work with expert faculty and industry mentors for guidance and professional growth.</p></div>
+          <div class="card"><h3 style="color:var(--primary-color)">Recognition</h3><p>Top teams receive international recognition and showcase opportunities through IASF.</p></div>
+          <div class="card"><h3 style="color:var(--primary-color)">Collaboration</h3><p>Network with peers across disciplines and institutions to co-create future innovations.</p></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© IUCEE – EduAIthon 2026 | <a href="help.html">Contact</a> | <a href="#">Terms</a> | <a href="#">Privacy</a></p>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // NAV TOGGLE
+    (function(){
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const navLinks = document.getElementById('navLinks');
+
+      const toggle = () => {
+        const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        if (expanded) {
+          menuToggle.setAttribute('aria-expanded','false');
+          mobileMenu.style.display = 'none';
+          mobileMenu.setAttribute('aria-hidden','true');
+          menuToggle.classList.remove('open');
+        } else {
+          menuToggle.setAttribute('aria-expanded','true');
+          mobileMenu.style.display = 'block';
+          mobileMenu.setAttribute('aria-hidden','false');
+          menuToggle.classList.add('open');
+        }
+      };
+
+      if(menuToggle) {
+        menuToggle.addEventListener('click', toggle);
+        menuToggle.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+        // close mobile menu when clicking a mobile link
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+          menuToggle.setAttribute('aria-expanded','false');
+          mobileMenu.style.display='none';
+          menuToggle.classList.remove('open');
+        }));
+      }
+    })();
+
+    // ACCORDION
+    (function(){
+      const headers = document.querySelectorAll('.accordion-header');
+      headers.forEach(header => {
+        const targetId = header.getAttribute('data-target');
+        const content = document.getElementById(targetId);
+        const icon = header.querySelector('.accordion-icon');
+
+        header.addEventListener('click', () => {
+          const isOpen = header.classList.contains('active');
+          // close others
+          headers.forEach(h => {
+            h.classList.remove('active');
+            const id = h.getAttribute('data-target');
+            const c = document.getElementById(id);
+            if(c) c.style.maxHeight = null;
+            const ic = h.querySelector('.accordion-icon');
+            if(ic) ic.textContent = '+';
+          });
+
+          if(!isOpen) {
+            header.classList.add('active');
+            if(content) content.style.maxHeight = content.scrollHeight + 'px';
+            if(icon) icon.textContent = '−';
+          }
+        });
+
+        // initialize
+        if(header.classList.contains('active') && content) {
+          content.style.maxHeight = content.scrollHeight + 'px';
+          const ic = header.querySelector('.accordion-icon');
+          if(ic) ic.textContent = '−';
+        } else {
+          const ic = header.querySelector('.accordion-icon');
+          if(ic) ic.textContent = '+';
+        }
+      });
+    })();
+
+    // TIMELINE: intersection reveal
+    (function(){
+      const items = document.querySelectorAll('.timeline-item');
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.22 });
+      items.forEach(i => observer.observe(i));
+    })();
+
+    // TIMELINE: handle moving dots' offset-path depending on active SVG path (desktop or mobile)
+    (function(){
+      const desktopPath = "M400,50 C700,150 700,250 400,350 C700,450 700,550 400,650";
+      const mobilePath = "M400,60 C620,140 620,260 400,340 C620,420 620,540 400,620";
+
+      const dotElems = [
+        document.getElementById('dot1'),
+        document.getElementById('dot2'),
+        document.getElementById('dot3')
+      ];
+
+      function setOffsetPaths(useMobile) {
+        const pathString = useMobile ? mobilePath : desktopPath;
+        dotElems.forEach((d, idx) => {
+          if(!d) return;
+          // offset-path needs url(...) syntax in some browsers, but CSS path() works in modern browsers.
+          // We'll set both inline style variants for better compatibility.
+          try {
+            d.style.offsetPath = "path('" + pathString + "')";
+          } catch(e) {
+            // ignore
+          }
+          // also set motion-path using -webkit- prefix for Safari
+          d.style.webkitMotionPath = "path('" + pathString + "')";
+        });
+      }
+
+      // On load & resize decide which path to use (mobile for width <= 480)
+      function refreshPathChoice() {
+        const w = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+        const useMobile = (w <= 480);
+        // toggle visibility of svg versions (CSS does too, but set explicitly)
+        document.querySelectorAll('.timeline-svg.mobile, .timeline-svg-line.mobile').forEach(el => { el.style.display = useMobile ? 'block' : 'none'; });
+        document.querySelectorAll('.timeline-svg.desktop, .timeline-svg-line.desktop').forEach(el => { el.style.display = useMobile ? 'none' : 'block'; });
+        setOffsetPaths(useMobile);
+        // tweak item positions slightly for very narrow screens (ensures no overflow)
+        if(useMobile) {
+          // small adjustments already defined by CSS, but keep this as final guard
+          document.querySelectorAll('.timeline-item.item1').forEach(el => el.style.left = 'calc(50% - 160px)');
+          document.querySelectorAll('.timeline-item.item2').forEach(el => el.style.left = 'calc(50% - 10px)');
+          document.querySelectorAll('.timeline-item.item3').forEach(el => el.style.left = 'calc(50% - 160px)');
+          document.querySelectorAll('.timeline-item.item4').forEach(el => el.style.left = 'calc(50% - 10px)');
+        } else {
+          // desktop original positions (let CSS handle it)
+          document.querySelectorAll('.timeline-item.item1').forEach(el => el.style.left = '');
+          document.querySelectorAll('.timeline-item.item2').forEach(el => el.style.left = '');
+          document.querySelectorAll('.timeline-item.item3').forEach(el => el.style.left = '');
+          document.querySelectorAll('.timeline-item.item4').forEach(el => el.style.left = '');
+        }
+      }
+
+      window.addEventListener('load', refreshPathChoice);
+      window.addEventListener('resize', () => {
+        // throttle resize using requestAnimationFrame
+        if(window._timelineResizePending) return;
+        window._timelineResizePending = true;
+        requestAnimationFrame(() => {
+          refreshPathChoice();
+          window._timelineResizePending = false;
+        });
+      });
+    })();
+
+    // Respect reduced motion
+    (function(){
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if(mq.matches) {
+        // Remove animations
+        document.querySelectorAll('.moving-dot').forEach(d => { d.style.animation = 'none' });
+        document.querySelectorAll('.timeline-svg-line path').forEach(p => { p.style.animation = 'none' });
+      }
+    })();
+  </script>
+</body>
+</html>

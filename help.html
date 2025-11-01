@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help Desk — EduAIthon 2026</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root{
+      --bg-deep:#f9f9f9;
+      --bg-card:#ffffff;
+      --text-light:#1a1a1a;
+      --text-secondary:#555555;
+      --gold-bright:#cc9900;
+      --gold-dark:#a37a00;
+      --border-light:#e0e0e0;
+    }
+    body{font-family:'Inter',sans-serif;background:var(--bg-deep);color:var(--text-light);min-height:100vh;display:flex;flex-direction:column;}
+    @keyframes gold-shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    .gradient-text{background:linear-gradient(90deg,var(--gold-bright),var(--gold-dark),var(--gold-bright));background-size:600% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'Poppins',sans-serif;font-weight:800;animation:gold-shift 8s linear infinite;}
+    .info-card{background:var(--bg-card);border:1px solid var(--border-light);transition:transform .3s,box-shadow .3s;}
+    .info-card:hover{transform:translateY(-4px);box-shadow:0 8px 15px rgba(0,0,0,.1)}
+    .card-orange{border-left:6px solid #ff6a00!important}
+    .card-purple{border-left:6px solid #8a2be2!important}
+    .card-fuschia{border-left:6px solid #ff00ff!important}
+    .contact-form-container{background:var(--bg-card);border:1px solid var(--border-light);transition:transform .3s,box-shadow .5s,border-color .5s}
+    .contact-form-container:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(0,0,0,.15),0 0 10px #0077ff;border-color:#0077ff}
+    .form-input-field{background:#f0f0f0;border:1px solid var(--border-light);color:var(--text-light);transition:border-color .3s,box-shadow .3s}
+    .form-input-field:focus{border-color:var(--gold-bright)!important;box-shadow:0 0 0 2px rgba(204, 153, 0, 0.4)}
+    .btn-primary{background:var(--gold-dark);color:white;transition:background .3s,transform .2s,box-shadow .3s;font-weight:700}
+    .btn-primary:hover{background:var(--gold-bright);transform:translateY(-2px);box-shadow:0 0 15px rgba(204,153,0,.5);color:var(--text-light)}
+    #success-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;align-items:center;justify-content:center;padding:1rem}
+    .modal-box{background:white;border:2px solid var(--gold-bright);padding:1.5rem 2rem;border-radius:1rem;text-align:center;box-shadow:0 0 25px rgba(0,0,0,.2)}
+    .modal-title{font-weight:800;color:var(--gold-dark);font-size:1.25rem;margin-top:.5rem}
+    .modal-text{color:var(--text-secondary);margin-top:.5rem}
+    .close-btn{margin-top:1rem;padding:.5rem .75rem;border-radius:.5rem;background:var(--border-light);border:1px solid var(--border-light);color:var(--text-light);cursor:pointer}
+    .close-btn:hover{background:#d0d0d0}
+  </style>
+</head>
+
+<body class="antialiased flex flex-col min-h-screen">
+ <header class="relative z-50">
+  <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+    <!-- Left: Logos + Brand -->
+    <div class="flex items-center gap-3 sm:gap-4">
+      <div class="logo-group flex-shrink-0 flex items-center gap-2">
+        <img src="https://ictiee.org/ictiee2026/wp-content/uploads/2025/04/ICTIEE-2026.png"
+          alt="ICTIEE 2026 Logo" class="logo h-8 sm:h-10 w-auto">
+        <img src="https://ictiee.org/ictiee2026/wp-content/uploads/2023/02/IUCEE-Foundation.jpg"
+          alt="IUCEE Logo" class="logo h-8 sm:h-10 w-auto"
+          onerror="this.onerror=null; this.src='https://placehold.co/150x50/002244/FFF?text=IUCEE+Logo';">
+      </div>
+
+      <div class="brand">
+        <a class="gradient-text text-xl sm:text-2xl font-extrabold tracking-tight" href="index.html">
+          <strong>EduAIthon</strong>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Navigation + Menu -->
+    <div class="flex items-center gap-2 sm:gap-4">
+      <!-- Desktop Navigation -->
+      <ul class="hidden md:flex space-x-6 text-sm font-bold" id="navLinks">
+        <li><a href="index.html" class="text-gray-600 hover:text-[#38A169] transition duration-150">Home</a></li>
+        <li><a href="about.html" class="text-gray-600 hover:text-[#38A169] transition duration-150">About</a></li>
+        <li><a href="event.html" class="text-gray-600 hover:text-[#38A169] transition duration-150">Event</a></li>
+        <li><a href="register.html" class="text-gray-600 hover:text-[#38A169] transition duration-150">Registration</a></li>
+        <li><a href="help.html"
+            class="text-gray-800 hover:text-[#38A169] transition duration-150 border-b-2 border-[#FFD700] pb-1">Help Desk</a></li>
+        <li><a href="faq.html" class="text-gray-600 hover:text-[#38A169] transition duration-150">FAQ</a></li>
+      </ul>
+
+      <!-- Mobile Menu Button -->
+      <div id="menuToggle" class="md:hidden flex flex-col justify-between w-6 h-5 cursor-pointer">
+        <span class="block w-full h-0.5 bg-gray-800 rounded transition-all duration-300"></span>
+        <span class="block w-full h-0.5 bg-gray-800 rounded transition-all duration-300"></span>
+        <span class="block w-full h-0.5 bg-gray-800 rounded transition-all duration-300"></span>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu"
+      class="hidden absolute top-full left-0 w-full bg-white border-t border-gray-200 shadow-md md:hidden transition-all duration-300 ease-in-out">
+      <ul class="flex flex-col space-y-3 px-6 py-4 text-sm font-bold">
+        <li><a href="index.html" class="block text-gray-600 hover:text-[#38A169] transition duration-150">Home</a></li>
+        <li><a href="about.html" class="block text-gray-600 hover:text-[#38A169] transition duration-150">About</a></li>
+        <li><a href="event.html" class="block text-gray-600 hover:text-[#38A169] transition duration-150">Event</a></li>
+        <li><a href="register.html" class="block text-gray-600 hover:text-[#38A169] transition duration-150">Registration</a></li>
+        <li><a href="help.html" class="block text-gray-800 hover:text-[#38A169] transition duration-150 border-b-2 border-[#FFD700] pb-1">Help Desk</a></li>
+        <li><a href="faq.html" class="block text-gray-600 hover:text-[#38A169] transition duration-150">FAQ</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Mobile menu toggle with animation
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const bars = menuToggle.querySelectorAll('span');
+
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+    // Animate hamburger to X
+    bars[0].classList.toggle('rotate-45');
+    bars[0].classList.toggle('translate-y-2');
+    bars[1].classList.toggle('opacity-0');
+    bars[2].classList.toggle('-rotate-45');
+    bars[2].classList.toggle('-translate-y-2');
+  });
+</script>
+
+<style>
+  /* Gradient text (keep your existing theme) */
+  .gradient-text {
+    background: linear-gradient(90deg, #FFD700, #a37a00, #FFD700);
+    background-size: 600% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: goldMove 8s linear infinite;
+  }
+  @keyframes goldMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+</style>
+
+
+  <main class="flex-grow">
+    <div class="py-16 md:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h1 class="gradient-text text-5xl md:text-7xl font-black mb-4 tracking-tight">Get in Touch</h1>
+          <p class="text-xl text-text-secondary font-semibold max-w-3xl mx-auto">We’re here to help! Reach out with your questions about registration, events, or logistics.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+          <div class="lg:col-span-1 space-y-8">
+            <h2 class="text-3xl font-bold mb-4 gradient-text">Contact Details</h2>
+
+            <div class="info-card card-orange p-6 rounded-xl shadow-lg">
+              <h3 class="text-xl font-extrabold mb-2 flex items-center">
+                <i data-lucide="user-check" class="w-5 h-5 mr-3 text-orange-500"></i> Primary Contact
+              </h3>
+              <p><strong>Dr. Krishna Vedula</strong><br>Founder & Executive Director, IUCEE</p>
+            </div>
+
+            <div class="info-card card-purple p-6 rounded-xl shadow-lg">
+              <h3 class="text-xl font-extrabold mb-2 flex items-center">
+                <i data-lucide="mail-check" class="w-5 h-5 mr-3 text-purple-500"></i> For Inquiries
+              </h3>
+              <p><strong>Naveen</strong><br>Email: <a href="mailto:naveenrom232@gmail.com" class="text-gold-dark underline">naveenrom232@gmail.com</a><br>Mobile: <a href="tel:+916305747441" class="text-gold-dark underline">+91 63057 47441</a></p>
+            </div>
+
+            <div class="info-card card-fuschia p-6 rounded-xl shadow-lg">
+              <h3 class="text-xl font-extrabold mb-2 flex items-center">
+                <i data-lucide="map-pin" class="w-5 h-5 mr-3 text-pink-500"></i> Event Location
+              </h3>
+              <p>Moinabad, Telangana, India</p>
+            </div>
+          </div>
+
+          <!-- Contact form -->
+          <div class="contact-form-container lg:col-span-2 p-8 rounded-xl shadow-2xl">
+            <h2 class="text-3xl font-bold mb-6 gradient-text border-b pb-3 border-border-light">Send us a Message</h2>
+
+            <form id="contact-form" class="space-y-6">
+              <div>
+                <label class="block text-sm font-medium mb-2">Full Name</label>
+                <input type="text" id="name" required class="form-input-field w-full p-3 rounded-lg" />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium mb-2">Email Address</label>
+                <input type="email" id="email" required class="form-input-field w-full p-3 rounded-lg" />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium mb-2">Message</label>
+                <textarea id="message" rows="5" required class="form-input-field w-full p-3 rounded-lg"></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary w-full py-3 rounded-xl text-lg tracking-wider">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer bg-bg-deep py-8 border-t-2 border-gold-dark mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-text-secondary text-sm font-medium">
+      <p>© IUCEE – EduAIthon 2026 | <a href="#" class="text-gold-dark hover:text-gold-bright">Contact</a> | <a href="#" class="text-gold-dark hover:text-gold-bright">Terms</a> | <a href="#" class="text-gold-dark hover:text-gold-bright">Privacy</a></p>
+    </div>
+  </footer>
+
+  <!-- Success Modal -->
+  <div id="success-modal">
+    <div class="modal-box">
+      <div style="font-size:2rem;color:var(--gold-dark)">✅</div>
+      <div class="modal-title">Message Sent!</div>
+      <div class="modal-text">Your message has been sent successfully to <strong>naveenrom232@gmail.com</strong>.</div>
+      <button class="close-btn" onclick="document.getElementById('success-modal').style.display='none'">Close</button>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Fake popup confirmation (no backend)
+    document.getElementById('contact-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name=document.getElementById('name').value.trim();
+      const email=document.getElementById('email').value.trim();
+      const message=document.getElementById('message').value.trim();
+
+      if(!name||!email||!message){
+        alert("⚠ Please fill in all fields before sending.");
+        return;
+      }
+      document.getElementById('success-modal').style.display='flex';
+      this.reset();
+      setTimeout(()=>{document.getElementById('success-modal').style.display='none';},3000);
+    });
+  </script>
+</body>
+</html>
